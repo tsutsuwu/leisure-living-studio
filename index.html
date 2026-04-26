@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>閒適生活案內所 | Leisure Living Studio</title>
+<meta name="description" content="把生活過漂亮，把自己活高級。設計美感 × 保養健康 × 女生成長 × 創作日常">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F5F1;
+    --milk: #F2EDE8;
+    --latte: #D8C7B8;
+    --sage: #C9D1C8;
+    --sage-dark: #8A9E8C;
+    --mist: #E8D8D8;
+    --rose: #C4908A;
+    --charcoal: #333333;
+    --warm-gray: #888078;
+    --border: #E2D8D0;
+    --gold: #B8A090;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Noto Serif TC', serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+ 
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(248,245,241,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all .3s ease;
+  }
+ 
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+ 
+  .logo-icon {
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+  }
+ 
+  .logo-icon svg { width: 100%; height: 100%; }
+ 
+  .logo-text { line-height: 1.2; }
+  .logo-text .cn {
+    font-size: 13px; font-weight: 500; color: var(--charcoal);
+    letter-spacing: .15em;
+  }
+  .logo-text .en {
+    font-size: 9px; font-weight: 300; color: var(--warm-gray);
+    letter-spacing: .25em; font-family: 'Lato', sans-serif;
+    text-transform: uppercase;
+  }
+ 
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+ 
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px; font-weight: 400; color: var(--charcoal);
+    letter-spacing: .12em;
+    position: relative; padding-bottom: 2px;
+    transition: color .25s;
+  }
+ 
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px; background: var(--rose);
+    transform: scaleX(0); transition: transform .3s ease;
+  }
+ 
+  .nav-links a:hover { color: var(--rose); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+ 
+  .nav-social {
+    display: flex; align-items: center; gap: 14px;
+  }
+ 
+  .nav-social a {
+    color: var(--warm-gray); text-decoration: none;
+    font-size: 12px; letter-spacing: .1em;
+    font-family: 'Lato', sans-serif;
+    transition: color .25s;
+  }
+ 
+  .nav-social a:hover { color: var(--rose); }
+ 
+  /* Mobile nav toggle */
+  .nav-toggle {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+ 
+  .nav-toggle span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--charcoal); transition: all .3s;
+  }
+ 
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 64px 0 0;
+    overflow: hidden;
+    position: relative;
+  }
+ 
+  .hero-bg-dec {
+    position: absolute; inset: 0; z-index: 0;
+    pointer-events: none; overflow: hidden;
+  }
+ 
+  .hero-bg-dec svg {
+    position: absolute; right: -80px; top: 60px;
+    width: 700px; opacity: .07;
+  }
+ 
+  .hero-content {
+    padding: 80px 64px 80px 80px;
+    position: relative; z-index: 1;
+    animation: fadeUp .9s ease both;
+  }
+ 
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Lato', sans-serif;
+    font-size: 10px; font-weight: 300;
+    letter-spacing: .35em; text-transform: uppercase;
+    color: var(--warm-gray);
+    border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 32px;
+  }
+ 
+  .hero-title {
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 300; line-height: 1.35;
+    letter-spacing: .08em; color: var(--charcoal);
+    margin-bottom: 20px;
+  }
+ 
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-weight: 300;
+    font-size: 22px; color: var(--rose);
+    letter-spacing: .06em; margin-bottom: 28px;
+  }
+ 
+  .hero-desc {
+    font-size: 13px; line-height: 2;
+    color: var(--warm-gray); letter-spacing: .08em;
+    max-width: 380px; margin-bottom: 44px;
+  }
+ 
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+ 
+  .btn-primary {
+    background: var(--rose); color: #fff;
+    border: none; padding: 13px 28px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px; letter-spacing: .12em;
+    cursor: pointer; border-radius: 2px;
+    transition: all .3s; text-decoration: none;
+    display: inline-block;
+  }
+ 
+  .btn-primary:hover {
+    background: #B07C76; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(196,144,138,.3);
+  }
+ 
+  .btn-secondary {
+    background: var(--sage); color: var(--charcoal);
+    border: none; padding: 13px 28px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px; letter-spacing: .12em;
+    cursor: pointer; border-radius: 2px;
+    transition: all .3s; text-decoration: none;
+    display: inline-block;
+  }
+ 
+  .btn-secondary:hover {
+    background: var(--sage-dark); color: #fff;
+    transform: translateY(-1px);
+  }
+ 
+  .btn-outline {
+    background: transparent; color: var(--charcoal);
+    border: 1px solid var(--charcoal); padding: 12px 28px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px; letter-spacing: .12em;
+    cursor: pointer; border-radius: 2px;
+    transition: all .3s; text-decoration: none;
+    display: inline-block;
+  }
+ 
+  .btn-outline:hover {
+    background: var(--charcoal); color: #fff;
+    transform: translateY(-1px);
+  }
+ 
+  .hero-image {
+    height: 100vh; position: relative; overflow: hidden;
+    animation: fadeIn 1.2s ease both;
+  }
+ 
+  .hero-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center top;
+    filter: saturate(.88);
+  }
+ 
+  .hero-image::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 30%);
+  }
+ 
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 80px; }
+ 
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 44px;
+  }
+ 
+  .section-title {
+    font-size: 22px; font-weight: 400;
+    letter-spacing: .15em; color: var(--charcoal);
+  }
+ 
+  .section-link {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px; letter-spacing: .25em;
+    text-transform: uppercase; color: var(--warm-gray);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color .25s;
+  }
+ 
+  .section-link:hover { color: var(--rose); }
+ 
+  .section-link::after {
+    content: '→'; font-size: 14px;
+  }
+ 
+  /* ── 3 PILLARS ── */
+  #pillars {
+    background: var(--milk);
+    padding: 0;
+  }
+ 
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+ 
+  .pillar {
+    padding: 60px 50px;
+    border-right: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: background .35s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+ 
+  .pillar:last-child { border-right: none; }
+ 
+  .pillar::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity .35s;
+  }
+ 
+  .pillar:nth-child(1)::before { background: rgba(232,216,216,.35); }
+  .pillar:nth-child(2)::before { background: rgba(201,209,200,.35); }
+  .pillar:nth-child(3)::before { background: rgba(216,199,184,.35); }
+ 
+  .pillar:hover::before { opacity: 1; }
+ 
+  .pillar-img {
+    width: 100%; height: 200px; object-fit: cover;
+    border-radius: 2px; margin-bottom: 28px;
+    filter: saturate(.85);
+  }
+ 
+  .pillar-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px; letter-spacing: .35em;
+    text-transform: uppercase; color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+ 
+  .pillar-title {
+    font-size: 20px; font-weight: 400;
+    letter-spacing: .12em; margin-bottom: 6px;
+  }
+ 
+  .pillar-title-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 16px;
+    color: var(--rose); letter-spacing: .06em;
+    margin-bottom: 18px;
+  }
+ 
+  .pillar-desc {
+    font-size: 12.5px; line-height: 2;
+    color: var(--warm-gray); letter-spacing: .06em;
+    margin-bottom: 24px;
+  }
+ 
+  .pillar-cta {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--charcoal);
+    display: flex; align-items: center; gap: 8px;
+    transition: gap .25s;
+  }
+ 
+  .pillar:hover .pillar-cta { gap: 14px; }
+ 
+  /* ── ARTICLES ── */
+  #articles { background: var(--cream); }
+ 
+  .articles-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+  }
+ 
+  .article-card {
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+ 
+  .article-card:hover .article-img { transform: scale(1.04); }
+  .article-card:hover .article-read { color: var(--rose); }
+ 
+  .article-img-wrap {
+    aspect-ratio: 4/3; overflow: hidden;
+    border-radius: 2px; margin-bottom: 16px;
+    background: var(--milk);
+  }
+ 
+  .article-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s ease;
+    filter: saturate(.85);
+  }
+ 
+  .article-category {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+ 
+  .article-title {
+    font-size: 13px; font-weight: 400;
+    line-height: 1.7; letter-spacing: .06em;
+    color: var(--charcoal); margin-bottom: 10px;
+  }
+ 
+  .article-read {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--warm-gray);
+    transition: color .25s;
+    display: flex; align-items: center; gap: 6px;
+  }
+ 
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--milk); }
+ 
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+ 
+  .portfolio-card {
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+ 
+  .portfolio-card:hover .portfolio-img { transform: scale(1.06); }
+ 
+  .portfolio-img-wrap {
+    aspect-ratio: 1; overflow: hidden;
+    border-radius: 2px; margin-bottom: 12px;
+    background: var(--border);
+  }
+ 
+  .portfolio-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s ease;
+    filter: saturate(.8);
+  }
+ 
+  .portfolio-label-cn {
+    font-size: 13px; letter-spacing: .12em;
+    text-align: center; margin-bottom: 3px;
+  }
+ 
+  .portfolio-label-en {
+    font-family: 'Lato', sans-serif;
+    font-size: 9px; letter-spacing: .25em;
+    text-transform: uppercase; color: var(--warm-gray);
+    text-align: center;
+  }
+ 
+  /* ── SHOP ── */
+  #shop { background: var(--cream); }
+ 
+  .shop-grid {
+    display: grid; grid-template-columns: 3fr 1fr;
+    gap: 48px; align-items: start;
+  }
+ 
+  .shop-products {
+    display: flex; gap: 32px;
+  }
+ 
+  .shop-product {
+    text-align: center; flex: 1;
+  }
+ 
+  .shop-product-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%; overflow: hidden;
+    margin: 0 auto 14px;
+    border: 1px solid var(--border);
+    background: var(--milk);
+  }
+ 
+  .shop-product-circle img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(.8);
+  }
+ 
+  .shop-product-label {
+    font-size: 13px; letter-spacing: .1em; color: var(--charcoal);
+  }
+ 
+  .shop-cta {
+    background: var(--sage);
+    border-radius: 4px;
+    padding: 40px 36px;
+    text-align: center;
+  }
+ 
+  .shop-cta h3 {
+    font-size: 15px; font-weight: 400;
+    letter-spacing: .15em; margin-bottom: 6px;
+  }
+ 
+  .shop-cta h3 span {
+    display: block; font-size: 18px; margin-bottom: 4px;
+  }
+ 
+  .shop-cta p {
+    font-size: 12px; line-height: 2;
+    color: var(--charcoal); opacity: .75;
+    letter-spacing: .06em; margin-bottom: 20px;
+  }
+ 
+  .btn-line {
+    background: var(--charcoal); color: #fff;
+    border: none; padding: 11px 22px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 12px; letter-spacing: .12em;
+    cursor: pointer; border-radius: 2px;
+    transition: all .3s; text-decoration: none;
+    display: inline-block;
+  }
+ 
+  .btn-line:hover {
+    background: var(--sage-dark); transform: translateY(-1px);
+  }
+ 
+  /* ── ABOUT ── */
+  #about {
+    background: var(--charcoal);
+    color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; padding: 0;
+  }
+ 
+  .about-image {
+    height: 560px; overflow: hidden;
+    position: relative;
+  }
+ 
+  .about-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center top;
+    filter: saturate(.7) brightness(.92);
+  }
+ 
+  .about-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--charcoal));
+  }
+ 
+  .about-content {
+    padding: 80px 80px 80px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+ 
+  .about-tag {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px; letter-spacing: .35em;
+    text-transform: uppercase; color: var(--latte);
+    margin-bottom: 24px;
+  }
+ 
+  .about-title {
+    font-size: 28px; font-weight: 300;
+    letter-spacing: .12em; margin-bottom: 6px;
+  }
+ 
+  .about-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 18px;
+    color: var(--rose); margin-bottom: 28px;
+    letter-spacing: .06em;
+  }
+ 
+  .about-text {
+    font-size: 13.5px; line-height: 2.2;
+    color: rgba(248,245,241,.7);
+    letter-spacing: .06em; margin-bottom: 36px;
+  }
+ 
+  /* ── SEO ARTICLES FULL LIST ── */
+  #seo-articles { background: var(--milk); }
+ 
+  .seo-categories {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+ 
+  .seo-cat {
+    border: 1px solid var(--border);
+    border-radius: 2px; overflow: hidden;
+  }
+ 
+  .seo-cat-header {
+    background: var(--latte);
+    padding: 18px 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+ 
+  .seo-cat-icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+ 
+  .seo-cat-name {
+    font-size: 14px; letter-spacing: .12em;
+    font-weight: 500;
+  }
+ 
+  .seo-cat-list {
+    padding: 20px 24px;
+    background: var(--cream);
+    list-style: none;
+  }
+ 
+  .seo-cat-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px; letter-spacing: .06em;
+    color: var(--charcoal); line-height: 1.6;
+    cursor: pointer; transition: color .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+ 
+  .seo-cat-list li:last-child { border-bottom: none; }
+  .seo-cat-list li:hover { color: var(--rose); }
+ 
+  .seo-cat-list li::before {
+    content: '·'; color: var(--rose); font-size: 18px;
+    line-height: 1;
+  }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: #2A2421;
+    color: rgba(248,245,241,.65);
+    padding: 60px 80px 32px;
+  }
+ 
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 2fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+ 
+  .footer-brand .logo-text .cn { color: var(--cream); }
+  .footer-brand .logo-text .en { color: rgba(248,245,241,.4); }
+ 
+  .footer-tagline {
+    font-size: 12px; line-height: 2;
+    color: rgba(248,245,241,.45);
+    letter-spacing: .06em; margin-top: 16px;
+  }
+ 
+  .footer-col h4 {
+    font-size: 12px; letter-spacing: .2em;
+    color: var(--cream); margin-bottom: 18px;
+    font-weight: 400;
+  }
+ 
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    text-decoration: none; font-size: 12.5px;
+    color: rgba(248,245,241,.5); letter-spacing: .06em;
+    transition: color .25s;
+  }
+  .footer-col ul li a:hover { color: var(--rose); }
+ 
+  .footer-email {
+    font-size: 12.5px; color: rgba(248,245,241,.5);
+    letter-spacing: .06em; margin-bottom: 16px;
+  }
+ 
+  .footer-newsletter {
+    display: flex; gap: 0;
+  }
+ 
+  .footer-newsletter input {
+    flex: 1; padding: 10px 14px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-right: none;
+    color: var(--cream); font-size: 12px;
+    font-family: inherit; outline: none;
+  }
+ 
+  .footer-newsletter input::placeholder { color: rgba(248,245,241,.3); }
+ 
+  .footer-newsletter button {
+    padding: 10px 14px;
+    background: var(--rose); border: none;
+    color: #fff; cursor: pointer; font-size: 14px;
+    transition: background .25s;
+  }
+ 
+  .footer-newsletter button:hover { background: #B07C76; }
+ 
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+ 
+  .footer-copy {
+    font-size: 11px; letter-spacing: .1em;
+    color: rgba(248,245,241,.3);
+    font-family: 'Lato', sans-serif;
+  }
+ 
+  .footer-social {
+    display: flex; gap: 18px;
+  }
+ 
+  .footer-social a {
+    font-size: 11px; letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(248,245,241,.35);
+    text-decoration: none; font-family: 'Lato', sans-serif;
+    transition: color .25s;
+  }
+ 
+  .footer-social a:hover { color: var(--rose); }
+ 
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed; bottom: 28px; right: 28px; z-index: 998;
+    width: 42px; height: 42px;
+    background: var(--rose); color: #fff;
+    border: none; border-radius: 50%;
+    cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .3s;
+    opacity: 0; pointer-events: none;
+    box-shadow: 0 4px 16px rgba(196,144,138,.4);
+  }
+ 
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-3px); background: #B07C76; }
+ 
+  /* ── DIVIDER ── */
+  .ornament-divider {
+    text-align: center; padding: 16px 0;
+    color: var(--latte); font-size: 20px;
+    letter-spacing: 8px;
+  }
+ 
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+ 
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+ 
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+ 
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    nav { padding: 0 32px; }
+    .nav-links { gap: 20px; }
+    section { padding: 60px 40px; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-image { height: 50vh; }
+    .hero-image::before { background: linear-gradient(to bottom, transparent, var(--cream)); }
+    .hero-content { padding: 40px 40px 20px; }
+    .articles-grid { grid-template-columns: repeat(3, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+    .seo-categories { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    #about { grid-template-columns: 1fr; }
+    .about-image { height: 340px; }
+  }
+ 
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links, .nav-social { display: none; }
+    .nav-toggle { display: flex; }
+    section { padding: 48px 20px; }
+    .hero-content { padding: 32px 20px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .pillar { border-right: none; border-bottom: 1px solid var(--border); }
+    .articles-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .shop-grid { grid-template-columns: 1fr; }
+    .shop-products { flex-wrap: wrap; justify-content: center; }
+    .seo-categories { grid-template-columns: 1fr; }
+    .about-content { padding: 48px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    footer { padding: 48px 20px 28px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+ 
+  /* ── MOBILE NAV MENU ── */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 998;
+    background: rgba(248,245,241,.97);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 28px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+ 
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+ 
+  .mobile-menu a {
+    text-decoration: none; color: var(--charcoal);
+    font-size: 20px; letter-spacing: .18em;
+    transition: color .2s;
+  }
+ 
+  .mobile-menu a:hover { color: var(--rose); }
+ 
+  /* highlight active */
+  .hero-content .hero-stats {
+    display: flex; gap: 32px; margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+ 
+  .stat-item { }
+ 
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300;
+    color: var(--charcoal); letter-spacing: .04em;
+  }
+ 
+  .stat-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--warm-gray);
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 6 L32 18 L32 34 L8 34 L8 18 Z" stroke="#C4908A" stroke-width="1.2" fill="none"/>
+        <path d="M15 34 L15 24 Q15 22 17 22 L23 22 Q25 22 25 24 L25 34" stroke="#C4908A" stroke-width="1.2" fill="none"/>
+        <rect x="17.5" y="14" width="5" height="5" rx="0.5" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+        <path d="M6 18 Q13 10 20 6 Q27 10 34 18" stroke="#D8C7B8" stroke-width="1" fill="none"/>
+        <circle cx="20" cy="6" r="1.5" fill="#C9D1C8"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="cn">閒適生活案內所</div>
+      <div class="en">Leisure Living Studio</div>
+    </div>
+  </a>
+ 
+  <ul class="nav-links">
+    <li><a href="#hero">首頁</a></li>
+    <li><a href="#about">關於我</a></li>
+    <li><a href="#articles">文章專欄</a></li>
+    <li><a href="#portfolio">作品集</a></li>
+    <li><a href="#shop">閒適選物</a></li>
+    <li><a href="#seo-articles">加入社群</a></li>
+    <li><a href="#contact">合作邀約</a></li>
+  </ul>
+ 
+  <div class="nav-social">
+    <a href="#">IG</a>
+    <a href="#" style="background:#06C755;color:#fff;padding:4px 10px;border-radius:3px;font-weight:600;">LINE</a>
+  </div>
+ 
+  <div class="nav-toggle" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+ 
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="toggleMobile()">首頁</a>
+  <a href="#about" onclick="toggleMobile()">關於我</a>
+  <a href="#articles" onclick="toggleMobile()">文章專欄</a>
+  <a href="#portfolio" onclick="toggleMobile()">作品集</a>
+  <a href="#shop" onclick="toggleMobile()">閒適選物</a>
+  <a href="#seo-articles" onclick="toggleMobile()">加入社群</a>
+  <a href="#contact" onclick="toggleMobile()">合作邀約</a>
+</div>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-dec">
+    <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="300" r="280" stroke="#D8C7B8" stroke-width="1"/>
+      <circle cx="300" cy="300" r="220" stroke="#D8C7B8" stroke-width="0.5"/>
+      <path d="M100 300 Q200 200 300 220 Q400 240 500 300" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+      <path d="M80 350 Q180 260 280 280 Q380 300 480 350" stroke="#E8D8D8" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+ 
+  <div class="hero-content">
+    <div class="hero-tag">A Soft Life, Stronger You</div>
+    <h1 class="hero-title">
+      把生活過漂亮，<br>把自己活高級。
+    </h1>
+    <p class="hero-subtitle">A soft life, stronger you.</p>
+    <p class="hero-desc">
+      設計美感 × 保養健康 × 女生成長 × 創作日常<br>
+      分享讓女生變美、變強、變有底氣的方法。
+    </p>
+    <div class="hero-btns">
+      <a href="#articles" class="btn-primary">閱讀文章</a>
+      <a href="#portfolio" class="btn-secondary">看作品</a>
+      <a href="#shop" class="btn-outline">加入社群</a>
+    </div>
+ 
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">精選文章</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">設計作品</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5K+</div>
+        <div class="stat-label">社群夥伴</div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="hero-image">
+    <!-- Using a CSS gradient placeholder styled to match the brand aesthetic -->
+    <div style="width:100%;height:100%;background:linear-gradient(135deg, #F2EDE8 0%, #E8D8D8 35%, #D8C7B8 65%, #C9D1C8 100%);position:relative;display:flex;align-items:center;justify-content:center;">
+      <div style="text-align:center;padding:40px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(51,51,51,0.12);letter-spacing:.1em;line-height:1;">TZUHSIEN</div>
+        <div style="font-family:'Lato',sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:rgba(136,128,120,0.5);margin-top:12px;">by 閒適生活案內所</div>
+        <div style="width:60px;height:1px;background:var(--latte);margin:20px auto;"></div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:.15em;color:rgba(51,51,51,0.35);">LEISURE LIVING STUDIO</div>
+        <!-- Decorative floral SVG -->
+        <svg style="margin-top:32px;opacity:.25;" width="180" height="120" viewBox="0 0 180 120" fill="none">
+          <path d="M90 110 Q50 80 30 50 Q10 20 60 15 Q80 12 90 30 Q100 12 120 15 Q170 20 150 50 Q130 80 90 110Z" stroke="#C4908A" stroke-width="1" fill="none"/>
+          <path d="M90 90 Q60 65 45 40 Q30 20 65 18 Q80 16 90 32 Q100 16 115 18 Q150 20 135 40 Q120 65 90 90Z" stroke="#C9D1C8" stroke-width="0.8" fill="none"/>
+          <line x1="90" y1="30" x2="90" y2="110" stroke="#D8C7B8" stroke-width="0.8"/>
+          <circle cx="90" cy="30" r="3" fill="#C4908A" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- 3 PILLARS -->
+<section id="pillars">
+  <div class="pillars-grid">
+    <a href="#articles" class="pillar reveal">
+      <div style="width:100%;height:180px;background:linear-gradient(135deg,#F2EDE8,#E8D8D8);border-radius:2px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="30" r="18" stroke="#C4908A" stroke-width="1.2" fill="none"/>
+          <path d="M20 55 Q40 48 60 55" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+          <circle cx="35" cy="28" r="2" fill="#C4908A" opacity=".6"/>
+          <circle cx="45" cy="32" r="2.5" fill="#D8C7B8" opacity=".6"/>
+          <path d="M28 38 Q35 44 52 40" stroke="#E8D8D8" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="pillar-label">Beauty & Skincare</div>
+      <div class="pillar-title">我想變美</div>
+      <div class="pillar-title-en">Beauty</div>
+      <p class="pillar-desc">保養觀念、營養補充、<br>氣色提升的日常提案</p>
+      <div class="pillar-cta">進入閱讀 →</div>
+    </a>
+ 
+    <a href="#articles" class="pillar reveal" style="transition-delay:.1s">
+      <div style="width:100%;height:180px;background:linear-gradient(135deg,#E8EDE8,#C9D1C8);border-radius:2px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <rect x="22" y="20" width="36" height="44" rx="2" stroke="#8A9E8C" stroke-width="1.2" fill="none"/>
+          <line x1="30" y1="32" x2="50" y2="32" stroke="#C9D1C8" stroke-width="1"/>
+          <line x1="30" y1="40" x2="50" y2="40" stroke="#C9D1C8" stroke-width="1"/>
+          <line x1="30" y1="48" x2="44" y2="48" stroke="#C9D1C8" stroke-width="1"/>
+          <circle cx="55" cy="55" r="8" fill="none" stroke="#8A9E8C" stroke-width="1.2"/>
+          <path d="M51 55 L54 58 L59 52" stroke="#8A9E8C" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="pillar-label">Growth & Career</div>
+      <div class="pillar-title">我想變強</div>
+      <div class="pillar-title-en">Stronger</div>
+      <p class="pillar-desc">個人品牌、自信建立、<br>副業思維與成長筆記</p>
+      <div class="pillar-cta">進入閱讀 →</div>
+    </a>
+ 
+    <a href="#portfolio" class="pillar reveal" style="transition-delay:.2s">
+      <div style="width:100%;height:180px;background:linear-gradient(135deg,#F2EDE8,#D8C7B8);border-radius:2px;margin-bottom:24px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <path d="M20 60 L20 35 L40 20 L60 35 L60 60 Z" stroke="#B8A090" stroke-width="1.2" fill="none"/>
+          <circle cx="55" cy="28" r="5" fill="none" stroke="#D8C7B8" stroke-width="1"/>
+          <path d="M24 50 Q35 42 55 48" stroke="#D8C7B8" stroke-width="1" fill="none"/>
+          <path d="M24 55 Q35 47 55 53" stroke="#E8D8D8" stroke-width="0.8" fill="none"/>
+          <path d="M15 62 L20 55 L65 55 L70 62" stroke="#B8A090" stroke-width="0.8" fill="none"/>
+        </svg>
+      </div>
+      <div class="pillar-label">Aesthetic & Life</div>
+      <div class="pillar-title">我想變有質感</div>
+      <div class="pillar-title-en">Refinement</div>
+      <p class="pillar-desc">生活美學、穿搭、居家、<br>儀式感的質感生活</p>
+      <div class="pillar-cta">進入閱讀 →</div>
+    </a>
+  </div>
+</section>
+ 
+<!-- ARTICLES -->
+<section id="articles">
+  <div class="section-header reveal">
+    <h2 class="section-title">最新文章</h2>
+    <a href="https://tzutzuwu.pixnet.net/blog/categories/16002505925" target="_blank" class="section-link">VIEW ALL</a>
+  </div>
+ 
+  <div class="articles-grid">
+    <!-- Article 1 -->
+    <a href="#" class="article-card reveal">
+      <div class="article-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F2EDE8,#E8D8D8);display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="#D8C7B8" stroke-width="1.5" fill="none"/><circle cx="24" cy="24" r="8" stroke="#C4908A" stroke-width="1" fill="none"/><line x1="24" y1="6" x2="24" y2="14" stroke="#D8C7B8" stroke-width="1"/><line x1="24" y1="34" x2="24" y2="42" stroke="#D8C7B8" stroke-width="1"/></svg>
+        </div>
+      </div>
+      <div class="article-category">保養保健</div>
+      <div class="article-title">女生氣色差，先檢查這 3 件事</div>
+      <div class="article-read">READ MORE →</div>
+    </a>
+ 
+    <!-- Article 2 -->
+    <a href="#" class="article-card reveal" style="transition-delay:.08s">
+      <div class="article-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#EDE8E2,#D8C7B8);display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="12" y="10" width="24" height="30" rx="2" stroke="#D8C7B8" stroke-width="1.5" fill="none"/><line x1="17" y1="20" x2="31" y2="20" stroke="#C4908A" stroke-width="1"/><line x1="17" y1="26" x2="31" y2="26" stroke="#C4908A" stroke-width="1"/><line x1="17" y1="32" x2="25" y2="32" stroke="#C4908A" stroke-width="1"/></svg>
+        </div>
+      </div>
+      <div class="article-category">保養保健</div>
+      <div class="article-title">菸鹼醯胺是什麼？功效、用法一次懂</div>
+      <div class="article-read">READ MORE →</div>
+    </a>
+ 
+    <!-- Article 3 -->
+    <a href="#" class="article-card reveal" style="transition-delay:.16s">
+      <div class="article-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8EDE8,#C9D1C8);display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 38 Q12 28 12 20 Q12 12 20 12 Q24 12 24 18 Q24 12 28 12 Q36 12 36 20 Q36 28 24 38Z" stroke="#8A9E8C" stroke-width="1.5" fill="none"/></svg>
+        </div>
+      </div>
+      <div class="article-category">女生成長</div>
+      <div class="article-title">溫柔女生怎麼建立底氣？從這 4 件事開始</div>
+      <div class="article-read">READ MORE →</div>
+    </a>
+ 
+    <!-- Article 4 -->
+    <a href="#" class="article-card reveal" style="transition-delay:.24s">
+      <div class="article-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F2EDE8,#E8D8D0);display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M8 40 L24 10 L40 40 Z" stroke="#D8C7B8" stroke-width="1.5" fill="none"/><circle cx="24" cy="32" r="4" stroke="#C4908A" stroke-width="1" fill="none"/></svg>
+        </div>
+      </div>
+      <div class="article-category">生活美學</div>
+      <div class="article-title">高質感女生都有的 5 個生活習慣</div>
+      <div class="article-read">READ MORE →</div>
+    </a>
+ 
+    <!-- Article 5 -->
+    <a href="#" class="article-card reveal" style="transition-delay:.32s">
+      <div class="article-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#EDE8F0,#D8D0E8);display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" stroke="#C9D1C8" stroke-width="1.5" fill="none"/><path d="M18 24 Q22 18 24 24 Q26 30 30 24" stroke="#C4908A" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="article-category">生活美學</div>
+      <div class="article-title">我的晨間保養儀式，讓一天從喜歡自己開始</div>
+      <div class="article-read">READ MORE →</div>
+    </a>
+  </div>
+</section>
+ 
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <h2 class="section-title">我的創作與作品</h2>
+    <a href="https://www.behance.net/tzutzuwu30ad" target="_blank" class="section-link">VIEW ALL</a>
+  </div>
+ 
+  <div class="portfolio-grid">
+    <a href="https://www.behance.net/tzutzuwu30ad" target="_blank" class="portfolio-card reveal">
+      <div class="portfolio-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F2EDE8,#E8D8D8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="8" y="14" width="28" height="20" rx="2" stroke="#C4908A" stroke-width="1.2" fill="none"/><path d="M8 20 L36 20" stroke="#D8C7B8" stroke-width="0.8"/><circle cx="14" cy="17" r="1.5" fill="#C4908A" opacity=".5"/><circle cx="19" cy="17" r="1.5" fill="#D8C7B8" opacity=".5"/></svg>
+          <span style="font-size:10px;letter-spacing:.15em;color:var(--warm-gray);font-family:'Lato',sans-serif;">BRAND</span>
+        </div>
+      </div>
+      <div class="portfolio-label-cn">品牌設計</div>
+      <div class="portfolio-label-en">Brand Design</div>
+    </a>
+ 
+    <a href="https://www.behance.net/tzutzuwu30ad" target="_blank" class="portfolio-card reveal" style="transition-delay:.08s">
+      <div class="portfolio-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8EDE8,#C9D1C8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="14" height="14" rx="1" stroke="#8A9E8C" stroke-width="1.2" fill="none"/><rect x="24" y="6" width="14" height="14" rx="1" stroke="#8A9E8C" stroke-width="1.2" fill="none"/><rect x="6" y="24" width="14" height="14" rx="1" stroke="#8A9E8C" stroke-width="1.2" fill="none"/><rect x="24" y="24" width="14" height="14" rx="1" stroke="#8A9E8C" stroke-width="1.2" fill="none"/></svg>
+          <span style="font-size:10px;letter-spacing:.15em;color:var(--warm-gray);font-family:'Lato',sans-serif;">SOCIAL</span>
+        </div>
+      </div>
+      <div class="portfolio-label-cn">社群視覺</div>
+      <div class="portfolio-label-en">Social Media</div>
+    </a>
+ 
+    <a href="https://www.behance.net/tzutzuwu30ad" target="_blank" class="portfolio-card reveal" style="transition-delay:.16s">
+      <div class="portfolio-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F5F0E8,#EDE0C8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M10 34 Q14 20 22 16 Q30 20 34 34" stroke="#D8A878" stroke-width="1.2" fill="none"/><circle cx="22" cy="14" r="4" stroke="#D8A878" stroke-width="1" fill="none"/><path d="M15 28 Q22 24 29 28" stroke="#D8C7B8" stroke-width="1" fill="none"/></svg>
+          <span style="font-size:10px;letter-spacing:.15em;color:var(--warm-gray);font-family:'Lato',sans-serif;">ILLUS</span>
+        </div>
+      </div>
+      <div class="portfolio-label-cn">插畫創作</div>
+      <div class="portfolio-label-en">Illustration</div>
+    </a>
+ 
+    <a href="https://www.behance.net/tzutzuwu30ad" target="_blank" class="portfolio-card reveal" style="transition-delay:.24s">
+      <div class="portfolio-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8EAF0,#CDD0D8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="8" y="10" width="28" height="24" rx="2" stroke="#9098B0" stroke-width="1.2" fill="none"/><circle cx="22" cy="22" r="6" stroke="#9098B0" stroke-width="1" fill="none"/><circle cx="22" cy="22" r="2.5" fill="#9098B0" opacity=".4"/></svg>
+          <span style="font-size:10px;letter-spacing:.15em;color:var(--warm-gray);font-family:'Lato',sans-serif;">PHOTO</span>
+        </div>
+      </div>
+      <div class="portfolio-label-cn">攝影作品</div>
+      <div class="portfolio-label-en">Photography</div>
+    </a>
+ 
+    <a href="https://www.behance.net/tzutzuwu30ad" target="_blank" class="portfolio-card reveal" style="transition-delay:.32s">
+      <div class="portfolio-img-wrap">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#F0EDE8,#D8CEC8);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M8 34 L8 18 L22 8 L36 18 L36 34 Z" stroke="#B8A090" stroke-width="1.2" fill="none"/><path d="M16 34 L16 26 Q16 24 18 24 L26 24 Q28 24 28 26 L28 34" stroke="#D8C7B8" stroke-width="1" fill="none"/></svg>
+          <span style="font-size:10px;letter-spacing:.15em;color:var(--warm-gray);font-family:'Lato',sans-serif;">CAMPAIGN</span>
+        </div>
+      </div>
+      <div class="portfolio-label-cn">活動企劃案例</div>
+      <div class="portfolio-label-en">Campaign</div>
+    </a>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image">
+    <div style="width:100%;height:100%;background:linear-gradient(160deg,#3A3028 0%,#2A2018 50%,#1A1410 100%);display:flex;align-items:center;justify-content:center;position:relative;">
+      <div style="text-align:center;z-index:2;position:relative;">
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:56px;font-weight:300;color:rgba(248,245,241,0.12);letter-spacing:.08em;">TZUHSIEN</div>
+        <div style="margin-top:16px;">
+          <!-- Circular logo recreation in SVG -->
+          <svg width="180" height="180" viewBox="0 0 180 180" fill="none" opacity="0.55">
+            <circle cx="90" cy="90" r="80" stroke="#D8C7B8" stroke-width="0.8"/>
+            <circle cx="90" cy="90" r="65" stroke="#D8C7B8" stroke-width="0.4"/>
+            <!-- House -->
+            <path d="M75 110 L75 88 L90 75 L105 88 L105 110 Z" stroke="#D8C7B8" stroke-width="1.2" fill="none"/>
+            <rect x="83" y="88" width="14" height="14" rx="0.5" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+            <path d="M85 110 L85 100 Q85 98 88 98 L92 98 Q95 98 95 100 L95 110" stroke="#D8C7B8" stroke-width="1" fill="none"/>
+            <!-- Tea cup -->
+            <path d="M108 100 Q115 96 115 102 Q115 108 108 105" stroke="#C4908A" stroke-width="1" fill="none"/>
+            <path d="M106 97 L112 97 L111 108 L107 108 Z" stroke="#C4908A" stroke-width="1" fill="none"/>
+            <path d="M106 110 L112 110" stroke="#C4908A" stroke-width="1"/>
+            <!-- Botanical left -->
+            <path d="M65 95 Q58 85 62 80" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+            <path d="M65 95 Q55 90 58 83" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+            <circle cx="65" cy="78" r="2" fill="#C4908A" opacity=".6"/>
+            <circle cx="61" cy="82" r="2" fill="#C4908A" opacity=".6"/>
+            <!-- Ground wave -->
+            <path d="M68 112 Q79 108 90 112 Q101 116 112 112" stroke="#D8C7B8" stroke-width="0.8" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="about-content">
+    <div class="about-tag">About Tzu Hsien Wu</div>
+    <h2 class="about-title">關於我</h2>
+    <p class="about-subtitle">設計師 × 創作者 × 生活美學提案人</p>
+    <p class="about-text">
+      嗨，我是吳祖賢（Tzu Hsien）。<br><br>
+      工業設計背景出身，曾任職上海、東京設計公司，
+      現在是品牌設計師、內容創作者，
+      也是「閒適生活案內所」的主理人。<br><br>
+      我相信，每個女生都值得活得精緻又有力量。
+      這裡分享我對保養、美感、成長和創作的所有想法，
+      陪妳慢慢變漂亮，也慢慢變厲害。
+    </p>
+    <a href="https://tzutzuwu.wixsite.com/55555" target="_blank" class="btn-primary" style="align-self:flex-start;">了解更多 →</a>
+  </div>
+</section>
+ 
+<!-- SHOP -->
+<section id="shop">
+  <div class="section-header reveal">
+    <h2 class="section-title">閒適選物所</h2>
+    <a href="#" class="section-link">VIEW ALL</a>
+  </div>
+ 
+  <div class="shop-grid reveal">
+    <div class="shop-products">
+      <div class="shop-product">
+        <div class="shop-product-circle">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#F2EDE8,#E8D8D8);display:flex;align-items:center;justify-content:center;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="14" y="8" width="12" height="26" rx="4" stroke="#C4908A" stroke-width="1.2" fill="none"/><ellipse cx="20" cy="10" rx="5" ry="2" stroke="#D8C7B8" stroke-width="0.8" fill="none"/></svg>
+          </div>
+        </div>
+        <div class="shop-product-label">日常保養</div>
+      </div>
+ 
+      <div class="shop-product">
+        <div class="shop-product-circle">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#E8F0E8,#C9D1C8);display:flex;align-items:center;justify-content:center;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="#8A9E8C" stroke-width="1.2" fill="none"/><path d="M15 20 Q20 14 25 20" stroke="#C9D1C8" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="20" y1="14" x2="20" y2="10" stroke="#8A9E8C" stroke-width="1"/></svg>
+          </div>
+        </div>
+        <div class="shop-product-label">女生營養補充</div>
+      </div>
+ 
+      <div class="shop-product">
+        <div class="shop-product-circle">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#F0EDE0,#D8CDB0);display:flex;align-items:center;justify-content:center;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M12 30 Q12 22 20 18 Q28 22 28 30" stroke="#D8A878" stroke-width="1.2" fill="none"/><circle cx="20" cy="16" r="4" stroke="#D8C7A0" stroke-width="1" fill="none"/><line x1="16" y1="30" x2="24" y2="30" stroke="#D8A878" stroke-width="1"/></svg>
+          </div>
+        </div>
+        <div class="shop-product-label">生活質感小物</div>
+      </div>
+ 
+      <div class="shop-product">
+        <div class="shop-product-circle">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#F0EEF8,#D8D0E8);display:flex;align-items:center;justify-content:center;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="10" y="12" width="20" height="18" rx="2" stroke="#9090C0" stroke-width="1.2" fill="none"/><line x1="10" y1="18" x2="30" y2="18" stroke="#C0C0D8" stroke-width="0.8"/><line x1="15" y1="24" x2="25" y2="24" stroke="#C0C0D8" stroke-width="0.8"/><path d="M18 10 L18 12 M22 10 L22 12" stroke="#9090C0" stroke-width="1"/></svg>
+          </div>
+        </div>
+        <div class="shop-product-label">自我成長工具</div>
+      </div>
+    </div>
+ 
+    <div class="shop-cta">
+      <h3>
+        <span>加入</span>
+        閒適生活案內所
+      </h3>
+      <p>
+        ✓ 保養交流｜變美方法分享<br>
+        ✓ 每月選品｜成長日常贈件
+      </p>
+      <a href="#" class="btn-line">加入 LINE 社群 →</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- SEO ARTICLES -->
+<section id="seo-articles">
+  <div class="section-header reveal">
+    <h2 class="section-title">文章專欄</h2>
+    <a href="https://tzutzuwu.pixnet.net/blog/categories/16002505925" target="_blank" class="section-link">全部文章</a>
+  </div>
+ 
+  <div class="seo-categories reveal">
+    <div class="seo-cat">
+      <div class="seo-cat-header">
+        <div class="seo-cat-icon">🌿</div>
+        <div class="seo-cat-name">保養保健</div>
+      </div>
+      <ul class="seo-cat-list">
+        <li>菸鹼醯胺是什麼？功效用法完整指南</li>
+        <li>女生保養順序教學｜早晚程序</li>
+        <li>油肌適合什麼精華液？推薦清單</li>
+        <li>30歲女生保養重點，從這開始</li>
+        <li>毛孔粗大怎麼保養？原因與對策</li>
+        <li>女生氣色差，先檢查這 3 件事</li>
+      </ul>
+    </div>
+ 
+    <div class="seo-cat">
+      <div class="seo-cat-header" style="background:var(--sage);">
+        <div class="seo-cat-icon">🍃</div>
+        <div class="seo-cat-name">營養健康</div>
+      </div>
+      <ul class="seo-cat-list">
+        <li>女生容易缺乏哪些營養素？</li>
+        <li>忙碌女生體力差怎麼補？</li>
+        <li>維生素B群什麼時候吃最好</li>
+        <li>膠原蛋白真的有效嗎？</li>
+        <li>睡不好怎麼補？助眠營養全攻略</li>
+        <li>女生每天的營養補充清單</li>
+      </ul>
+    </div>
+ 
+    <div class="seo-cat">
+      <div class="seo-cat-header" style="background:var(--mist);">
+        <div class="seo-cat-icon">✨</div>
+        <div class="seo-cat-name">女生成長</div>
+      </div>
+      <ul class="seo-cat-list">
+        <li>女生如何建立價值感與底氣</li>
+        <li>溫柔女生怎麼變強大</li>
+        <li>為什麼越來越沒自信？</li>
+        <li>女生副業怎麼開始？步驟拆解</li>
+        <li>高質感女生都有的 5 個習慣</li>
+        <li>個人品牌從零到一的方法</li>
+      </ul>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact" style="background:var(--cream);padding:80px 80px;">
+  <div class="section-header reveal">
+    <h2 class="section-title">合作邀約</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="reveal">
+    <div>
+      <p style="font-size:14px;line-height:2.2;letter-spacing:.08em;color:var(--warm-gray);margin-bottom:32px;">
+        歡迎品牌合作、內容行銷、設計委託、活動企劃。<br>
+        我擅長品牌視覺設計、社群內容規劃、<br>
+        女性生活類商品推薦與體驗分享。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:32px;height:32px;background:var(--mist);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;">✉</div>
+          <span style="font-size:13px;letter-spacing:.06em;color:var(--charcoal);">hello@leisurelivingstudio.com</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:32px;height:32px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">IG</div>
+          <span style="font-size:13px;letter-spacing:.06em;color:var(--charcoal);">@leisurelivingstudio</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:32px;height:32px;background:#06C755;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">L</div>
+          <span style="font-size:13px;letter-spacing:.06em;color:var(--charcoal);">LINE 官方帳號</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--milk);padding:36px;border-radius:4px;border:1px solid var(--border);">
+        <p style="font-size:13px;letter-spacing:.1em;margin-bottom:20px;font-weight:500;">送出合作詢問</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <input type="text" placeholder="您的姓名" style="padding:10px 14px;border:1px solid var(--border);background:var(--cream);font-family:inherit;font-size:13px;letter-spacing:.06em;outline:none;color:var(--charcoal);">
+          <input type="email" placeholder="Email" style="padding:10px 14px;border:1px solid var(--border);background:var(--cream);font-family:inherit;font-size:13px;letter-spacing:.06em;outline:none;color:var(--charcoal);">
+          <textarea placeholder="合作內容說明" rows="4" style="padding:10px 14px;border:1px solid var(--border);background:var(--cream);font-family:inherit;font-size:13px;letter-spacing:.06em;outline:none;resize:none;color:var(--charcoal);"></textarea>
+          <button class="btn-primary" style="align-self:flex-start;">送出 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:14px;display:inline-flex;">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 6 L32 18 L32 34 L8 34 L8 18 Z" stroke="#C4908A" stroke-width="1.2" fill="none"/>
+            <path d="M15 34 L15 24 Q15 22 17 22 L23 22 Q25 22 25 24 L25 34" stroke="#C4908A" stroke-width="1.2" fill="none"/>
+            <rect x="17.5" y="14" width="5" height="5" rx="0.5" stroke="#C9D1C8" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="cn">閒適生活案內所</div>
+          <div class="en">Leisure Living Studio</div>
+        </div>
+      </a>
+      <p class="footer-tagline">
+        陪妳慢慢變漂亮，<br>也慢慢變厲害。
+      </p>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>快速連結</h4>
+      <ul>
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#articles">文章專欄</a></li>
+        <li><a href="#portfolio">作品集</a></li>
+        <li><a href="#shop">閒適選物</a></li>
+        <li><a href="#seo-articles">加入社群</a></li>
+        <li><a href="#contact">合作邀約</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>文章分類</h4>
+      <ul>
+        <li><a href="#">保養保健</a></li>
+        <li><a href="#">女生營養</a></li>
+        <li><a href="#">女生成長</a></li>
+        <li><a href="#">生活美學</a></li>
+        <li><a href="#">穿搭居家</a></li>
+      </ul>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>聯絡我 / 訂閱電子報</h4>
+      <p class="footer-email">hello@leisurelivingstudio.com</p>
+      <p style="font-size:11.5px;letter-spacing:.06em;color:rgba(248,245,241,.35);margin-bottom:12px;">獲得最新文章、選品資訊與專屬優惠</p>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="輸入你的 Email">
+        <button>→</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 閒適生活案內所 Leisure Living Studio. All Rights Reserved.</p>
+    <div class="footer-social">
+      <a href="https://www.behance.net/tzutzuwu30ad" target="_blank">Behance</a>
+      <a href="https://tzutzuwu.pixnet.net/blog/categories/16002505925" target="_blank">Pixnet</a>
+      <a href="#">Instagram</a>
+      <a href="#">LINE</a>
+    </div>
+  </div>
+</footer>
+ 
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+ 
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+ 
+  // Back to top visibility
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  });
+ 
+  // Mobile menu
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+ 
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+</body>
+</html>
